@@ -1,4 +1,4 @@
-<#
+﻿<#
     校验脚本：核对 SHA256SUMS.txt 中每个文件的完整性
 
     用法（PowerShell，仓库根目录执行）：
@@ -33,19 +33,19 @@ foreach ($line in $lines) {
     $relPath  = $Matches[2]
 
     if (-not (Test-Path -LiteralPath $relPath)) {
-        Write-Host ("  缺失  {0}" -f $relPath) -ForegroundColor Yellow
+        Write-Host ("  [缺失] {0}" -f $relPath) -ForegroundColor Yellow
         $missing++
         continue
     }
 
     $actual = (Get-FileHash -LiteralPath $relPath -Algorithm SHA256).Hash.ToLowerInvariant()
     if ($actual -eq $expected) {
-        Write-Host ("  通过  {0}" -f $relPath) -ForegroundColor DarkGreen
+        Write-Host ("  [通过] {0}" -f $relPath) -ForegroundColor DarkGreen
         $ok++
     } else {
-        Write-Host ("  不符  {0}" -f $relPath) -ForegroundColor Red
-        Write-Host ("        期望 {0}" -f $expected) -ForegroundColor DarkGray
-        Write-Host ("        实际 {0}" -f $actual) -ForegroundColor DarkGray
+        Write-Host ("  [不符] {0}" -f $relPath) -ForegroundColor Red
+        Write-Host ("         期望 {0}" -f $expected) -ForegroundColor DarkGray
+        Write-Host ("         实际 {0}" -f $actual) -ForegroundColor DarkGray
         $fail++
     }
 }
