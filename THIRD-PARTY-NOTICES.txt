@@ -1,0 +1,82 @@
+第三方组件授权说明
+====================
+
+本目录包含来自第三方项目的二进制文件，其著作权归各自作者所有，
+并按下列条款授权。分发本目录内容时，请一并遵守这些条款。
+
+
+1. FFmpeg
+---------
+
+文件：bin/ffmpeg.exe
+
+来源：npm 包 @ffmpeg-installer/win32-x64
+版本：4.1.0
+来源地址：https://www.npmjs.com/package/@ffmpeg-installer/win32-x64
+上游项目：https://ffmpeg.org
+
+完整性校验：
+  npm registry 公布的 dist.shasum = 17e8699b5798d4c60e36e2d6326a8ebe5e95a2c5
+  （对应下载包 win32-x64-4.1.0.tgz 的 SHA1，逐位一致）
+  解压所得 ffmpeg.exe 的 SHA256 = c8abc49e7be62dde8e12972af373959e0076a7b8dc8040eb45978e0608f8781e
+
+授权类型：GPLv3
+  构建配置包含 --enable-gpl --enable-version3 --enable-libx264，
+  故该二进制以 GNU General Public License v3 授权。
+
+版权声明：
+  Copyright (c) 2000-2018 the FFmpeg developers
+  FFmpeg 是 FFmpeg 项目的注册商标。FFmpeg 项目认可基于 FFmpeg 的软件，
+  但不因此获得对该软件的商标使用授权。
+
+完整条款：https://www.gnu.org/licenses/gpl-3.0.html
+源码获取：https://ffmpeg.org/download.html
+
+再分发提示：
+  GPLv3 与本仓库自有代码的 MIT 授权属于不同授权体系。
+  本说明保留了 FFmpeg 的原始授权声明与来源信息，便于追溯。
+  若需再分发本目录中的 ffmpeg.exe，请自行确认符合 GPLv3 的相关条款，
+  包括提供对应源码与保留版权声明。
+
+
+2. .NET 运行时（已内嵌于双机直播助手.exe）
+--------------------------------------------
+
+自包含发布版将 Microsoft .NET 8 运行时随主程序一并分发，
+目标机器无需单独安装 .NET。
+
+授权类型：MIT License
+  Copyright (c) .NET Foundation and Contributors
+
+完整条款：https://github.com/dotnet/runtime/blob/main/LICENSE.TXT
+项目主页：https://dotnet.microsoft.com
+
+
+3. 上游项目源码
+----------------
+
+src/ 目录下的 Core.cs、ProgramGui.cs、SenderForm.cs、app.manifest、app.ico
+以及 docs/ 目录内容，来自：
+
+  仓库：https://github.com/XMchuqiu/dual-pc-live-assistant
+  分支：main
+  提交：566cf6d
+
+授权类型：MIT License
+  Copyright (c) 2026 XMchuqiu
+  完整条款见本目录 LICENSE 文件。
+
+原作者声明：该项目由 AI 生成。需求、验收和真机测试由人类完成，代码由 AI 编写。
+
+本仓库未修改上游源码内容，仅做分发整理与打包。
+
+
+4. 图标与资源
+--------------
+
+src/app.ico 及界面资源随上游源码一并提供，适用第 3 条的 MIT 授权。
+
+
+—————————————————————————————————————————————————————
+
+本打包仓库由 MiniMax 创建。
