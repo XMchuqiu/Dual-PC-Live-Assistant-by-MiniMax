@@ -1,6 +1,13 @@
-# 二进制文件不做行尾转换
-*.ico     binary
-*.exe     binary
+# 本仓库的文件一律按原始字节存储与检出，不做任何行尾转换。
+#
+# 背景：上游 XMchuqiu/dual-pc-live-assistant 的源码本身即为 CRLF 行尾
+# （上游仓库无 .gitattributes），本仓库保持与上游逐字节一致，以便 diff、
+# 追溯与独立校验。若声明 text eol=lf，Windows 端 clone 时 core.autocrlf
+# 默认开启，会把已含 CR 的行尾再次转换，导致字节与 SHA256SUMS.txt 不符。
+#
+# 因此：所有文件标记为 -text（不转换），二进制文件额外标记 binary。
 
-# 文本文件按仓库实际存储的字节保留行尾，不做转换
-# （上游源码为 CRLF，此处保持一致以便与上游逐字节比对）
+* -text
+
+*.ico binary
+*.exe binary
